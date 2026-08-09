@@ -1,0 +1,211 @@
+START
+
+Create Scanner
+
+DO
+
+    Read Student ID
+    Read Student Name
+
+    Read Age
+    WHILE Age < 15 OR Age > 35
+        Display "Invalid age"
+        Read Age again
+    END WHILE
+
+    Read Email
+
+    Display Course Menu
+        1. B.E/B.Tech
+        2. BCA
+        3. MCA
+
+    Read Course Choice
+
+    Use SWITCH
+        Case 1:
+            Course = B.E/B.Tech
+            Fee = 50000
+
+        Case 2:
+            Course = BCA
+            Fee = 40000
+
+        Case 3:
+            Course = MCA
+            Fee = 45000
+
+        Default:
+            Display "Invalid choice"
+    END SWITCH
+
+    Read Semester
+    Read Career Goal
+
+
+    -------- ACADEMIC --------
+
+    Read Java Marks
+    Read SQL Marks
+    Read Web Marks
+    Read Aptitude Marks
+    Read Communication Marks
+
+    Calculate Total Marks
+
+    Calculate Percentage using double casting
+
+    IF all subject marks >= 40
+        Academic Result = PASSED
+    ELSE
+        Academic Result = FAILED
+    END IF
+
+    Determine Grade using IF-ELSE
+
+
+    -------- ATTENDANCE --------
+
+    Read Classes Conducted
+    Read Classes Attended
+
+    Calculate Attendance Percentage
+
+    IF Attendance >= 75
+        Attendance Status = REGULAR
+    ELSE
+        Attendance Status = SHORTAGE
+    END IF
+
+
+    -------- ASSIGNMENTS --------
+
+    Read Number of Assignments
+
+    Set Assignment Total = 0
+    Set Valid Assignments = 0
+
+    FOR each assignment
+
+        Read Assignment Score
+
+        IF Score = -1
+            BREAK
+        END IF
+
+        IF Score < 0 OR Score > 10
+            Display "Invalid - skipped"
+            CONTINUE
+        END IF
+
+        Add Score to Assignment Total
+        Increase Valid Assignments
+
+    END FOR
+
+    IF Valid Assignments > 0
+        Assignment Average =
+            Assignment Total / Valid Assignments
+    ELSE
+        Assignment Average = 0
+    END IF
+
+    IF Assignment Average >= 5
+        Assignment Status = SATISFACTORY
+    ELSE
+        Assignment Status = UNSATISFACTORY
+    END IF
+
+
+    -------- SCHOLARSHIP --------
+
+    IF Percentage >= 90
+        Scholarship = 10%
+    ELSE IF Percentage >= 80
+        Scholarship = 5%
+    ELSE
+        Scholarship = 0%
+    END IF
+
+    Calculate Scholarship Amount
+
+    Calculate Final Payable Fee
+
+
+    -------- FEE --------
+
+    Read Amount Paid
+
+    Calculate Fee Balance
+
+    IF Balance <= 0
+        Fee Status = PAID
+    ELSE
+        Fee Status = PENDING
+    END IF
+
+
+    -------- FINAL CLEARANCE --------
+
+    IF
+       Academic Result = PASSED
+       AND Attendance >= 75
+       AND Assignment Status = SATISFACTORY
+       AND Fee Balance <= 0
+
+        Semester Clearance =
+            CLEARED FOR NEXT SEMESTER
+
+    ELSE
+
+        Semester Clearance = NOT CLEARED
+
+    END IF
+
+
+    -------- FAILED CONDITIONS --------
+
+    IF Academic Failed
+        Display Academic failure
+    END IF
+
+    IF Attendance < 75
+        Display Attendance failure
+    END IF
+
+    IF Assignment Unsatisfactory
+        Display Assignment failure
+    END IF
+
+    IF Fee Balance > 0
+        Display Fee pending
+    END IF
+
+    IF no condition failed
+        Display "None"
+    END IF
+
+
+    -------- RECOMMENDATION --------
+
+    IF Semester Clearance = CLEARED
+        Display "Maintain the current performance in the next semester."
+    ELSE
+        Display "Improve the failed areas before the next semester."
+    END IF
+
+
+    Display Complete Student Semester Report
+
+    Ask:
+        Process another student?
+        1 = Yes
+        0 = No
+
+WHILE choice = 1
+
+Display "Thank you for using CampusTrack"
+
+Close Scanner
+
+STOP
